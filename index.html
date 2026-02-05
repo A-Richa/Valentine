@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Bubbu ❤️</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      overflow:hidden;
+      font-family:sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      background:linear-gradient(135deg,#ff9acb,#ffdde1);
+      text-align:center;
+    }
+
+    h1{
+      color:white;
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    #msg{
+      color:white;
+      font-size:18px;
+      margin-bottom:25px;
+    }
+
+    button{
+      padding:14px 30px;
+      font-size:18px;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    #yes{
+      background:#ff3b6b;
+      color:white;
+    }
+
+    #no{
+      background:white;
+      position:absolute;
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      animation:float 6s linear infinite;
+      font-size:20px;
+    }
+
+    @keyframes float{
+      from{transform:translateY(100vh);}
+      to{transform:translateY(-10vh);}
+    }
+  </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine, Ammy? ❤️</h1>
+
+<p id="msg">I promise kisses and hugs forever.</p>
+
+<button id="yes">Yes 💘</button>
+<button id="no">No 🙈</button>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+let size = 18;
+
+const lines = [
+  "Are you sure? 🥺",
+  "Think again 😭",
+  "Don't break my heart 💔",
+  "Bugge Dekhla Fr",
+  "Pretty please? ❤️"
+];
+
+let i = 0;
+
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  size += 4;
+  yesBtn.style.fontSize = size + "px";
+
+  msg.textContent = lines[i % lines.length];
+  i++;
+});
+
+yesBtn.onclick = () => {
+  document.body.innerHTML = `
+    <h1 style="color:white;font-size:60px">YAYYY ❤️</h1>
+    <p style="color:white;font-size:22px">Best decision ever made, Ammy 💖</p>
+  `;
+};
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
